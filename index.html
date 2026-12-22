@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-21">
+
+<title>Curso para Identificación de los Focos de Transmisión del Dengue en R</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-82a8e0681529fff444bbc39736ff6b3a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Curso para Identificación de los Focos de Transmisión del Dengue en R</h1>
+            <p class="subtitle lead">Felipe Antonio Dzul Manzanilla | CVU 6172953</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 21, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introdución" id="toc-introdución" class="nav-link active" data-scroll-target="#introdución"><span class="header-section-number">1</span> Introdución</a></li>
+  <li><a href="#objetivo" id="toc-objetivo" class="nav-link" data-scroll-target="#objetivo"><span class="header-section-number">2</span> Objetivo</a></li>
+  <li><a href="#material-métodos" id="toc-material-métodos" class="nav-link" data-scroll-target="#material-métodos"><span class="header-section-number">3</span> Material &amp; Métodos</a></li>
+  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados"><span class="header-section-number">4</span> Resultados</a>
+  <ul class="collapse">
+  <li><a href="#resumen-de-lo-cursos-2024-2025" id="toc-resumen-de-lo-cursos-2024-2025" class="nav-link" data-scroll-target="#resumen-de-lo-cursos-2024-2025"><span class="header-section-number">4.1</span> Resumen de lo cursos 2024-2025</a></li>
+  <li><a href="#resumen-del-curso-estatal-oaxaca-2026" id="toc-resumen-del-curso-estatal-oaxaca-2026" class="nav-link" data-scroll-target="#resumen-del-curso-estatal-oaxaca-2026"><span class="header-section-number">4.2</span> Resumen del Curso Estatal Oaxaca 2026</a></li>
+  <li><a href="#evidencia-fotográfica." id="toc-evidencia-fotográfica." class="nav-link" data-scroll-target="#evidencia-fotográfica."><span class="header-section-number">4.3</span> Evidencia fotográfica.</a></li>
+  <li><a href="#evidencia-de-comunicacion-social-del-estado-oaxaca" id="toc-evidencia-de-comunicacion-social-del-estado-oaxaca" class="nav-link" data-scroll-target="#evidencia-de-comunicacion-social-del-estado-oaxaca"><span class="header-section-number">4.4</span> Evidencia de Comunicacion Social del Estado Oaxaca</a></li>
+  <li><a href="#constancia-del-curso" id="toc-constancia-del-curso" class="nav-link" data-scroll-target="#constancia-del-curso"><span class="header-section-number">4.5</span> Constancia del Curso</a></li>
+  </ul></li>
+  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">5</span> Conclusión</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="introdución" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introdución"><span class="header-section-number">1</span> Introdución</h2>
+<p>La Dirección Nacional de Prevención y Control de Enfermedades Transmitidas por Vectores (ETVs) e Intoxicación por Veneno de Artrópodos (IVA) del Centro Nacional de Prevención y Control de Enfermedades (CENAPRECE) desde el 2022, posterior a la normalidad por COVID19, inició la impartición de cursos/talleres para realizar el análisis espacial de la transmisión del dengue con el objetivo de desarollar las competencias analíticas del programa de prevención y control del dengue en México en el marco de la Reunion Nacional de Vectores (https://puntomedio.mx/campeche-sede-de-la-reunion-de-lideres-estatales-de-los-programas-de-vectores/).</p>
+<p>A partir de ésta fecha, la Reunión Nacional de Vectores organizado por el CENAPRECE, formó el escenario ideal para presentar los avances sobre la investigación sobre la identificación de los Escenarios Operativos o Epidemiológicos en R, y asi mismo, constituyó una plataforma para transferir los conocimientos, avances, tecnologías y algoritmos computacionales relacionados con las ETVs o IVA a través de talleres o cursos. En esta reunión de caracter anual se reunen los líderes nacionales y estatales de los programas de ETVs o IVAs, asi como investigadores nacionales o internacionales expertos en la generación de conocimiento sobre las ETVs o IVAs nacionales.</p>
+<p>Los cursos y talleres impartidos en la del 2024 al 2025 fueron presentados en el siguiente en un reporte (https://fastidious-lebkuchen-9cab4c.netlify.app). Los curso antes del 2026 se denominaban identificación de los escenarios epidemiológicos o escenarios operativos de la transmisión del dengue de acuerdo a la nomenclatura de Organizacion Panamericana de la Salud de acuerdo al titulo del <strong>Documento técnico para la implementación de intervenciones basado en escenarios operativos genéricos para el control del Aedes aegypti</strong> (https://www.paho.org/es/documentos/documento-tecnico-para-implementacion-intervenciones-basado-escenarios-operativos).</p>
+<p>En México, dividimos estos escenarios en dos grandes grupos, los escenarios basados en la los focos de transmisión persistente y los focos de transmisión activa. La diferencia radica en que en el primero se usa información histórica para identificar los focos de transmisión persistente en tiempo-espacio y el segundo usa como input la información actual del año en curso para identificar los focos de transmisión activa. La salida de ambos analisis espaciales, son usados como insumo para delinear las estretegias de manejo integrado de <em>aedes</em> en México.</p>
+</section>
+<section id="objetivo" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="objetivo"><span class="header-section-number">2</span> Objetivo</h2>
+<p>Describir el curso de identificación de los focos de transmisión persistente y los focos de transmisión activa.</p>
+</section>
+<section id="material-métodos" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="material-métodos"><span class="header-section-number">3</span> Material &amp; Métodos</h2>
+</section>
+<section id="resultados" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="resultados"><span class="header-section-number">4</span> Resultados</h2>
+<section id="resumen-de-lo-cursos-2024-2025" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="resumen-de-lo-cursos-2024-2025"><span class="header-section-number">4.1</span> Resumen de lo cursos 2024-2025</h3>
+<p>Entre 2024 y 2025 se impartieron nueve cursos de dengue en R: uno nacional, tres regionales y cinco estatales. En 2024 se realizaron dos cursos estatales, el primero en Tabasco, del 29 de abril al 3 de mayo, y el segundo en Michoacán, más adelante ese mismo año. En 2025, el curso nacional se impartió en Oaxaca durante la Reunión Nacional de Vectores, del 23 de febrero al 1 de marzo. Le siguieron tres cursos estatales: Guanajuato (22 al 24 de abril), Veracruz (19 y 20 de mayo) y Morelos (2 al 4 de junio). Los cursos regionales se realizaron en San Pedro Garza García, Nuevo León, para la región Norte (9 al 13 de junio); en Campeche, para la región Sur-Sureste (21 al 25 de junio); y en Guadalajara, Jalisco, para la región Centro-Occidente (19 al 22 de agosto).</p>
+<p><img src="linea_tiempo_cursos.png" class="img-fluid"></p>
+</section>
+<section id="resumen-del-curso-estatal-oaxaca-2026" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="resumen-del-curso-estatal-oaxaca-2026"><span class="header-section-number">4.2</span> Resumen del Curso Estatal Oaxaca 2026</h3>
+<p>El curso estatal Focos de Transmisión del Dengue: Oaxaca se programó del 27 al 30 de octubre de 2026 en Oaxaca de Juárez, en formato presencial y con jornadas de 9:00 a 18:00 h. Su objetivo es que los participantes aprendan a identificar los escenarios operativos o epidemiológicos del riesgo de transmisión del dengue en localidades urbanas endémicas del estado, a partir de datos entomológicos y epidemiológicos, para orientar las acciones de prevención y control. Está dirigido al personal operativo, los mandos medios y los directivos de los programas de arbovirosis de la Secretaría de Salud, así como a la comunidad académica y al público interesado en el tema.</p>
+<p>El temario consta de seis módulos: requisitos básicos de R y datos espaciales, focos de transmisión activa, hotspots de transmisión persistente, hotspots de abundancia de huevos de Aedes aegypti, modelo estratégico de focalización y elaboración de un dashboard de transmisión activa. Los análisis se realizan en R con los paquetes del dengueverse y con datos del SINAVE y de ovitrampas, de modo que cada participante obtenga los mapas de su propia localidad.</p>
+<p>el link de la página del curso se encuentra disponible en: https://fdzul.github.io/focos_transmision_dengue_oaxaca_2026/</p>
+</section>
+<section id="evidencia-fotográfica." class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="evidencia-fotográfica."><span class="header-section-number">4.3</span> Evidencia fotográfica.</h3>
+
+
+<style>
+.grid-container1 {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  padding: 5px;
+}
+
+.grid-item1 {
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  padding: 5px;
+  font-size: 15px;
+  text-align: center;
+}
+</style>
+
+
+<h4 class="anchored">
+</h4>
+<p>
+</p>
+<div class="grid-container1">
+<div class="grid-item1">
+<p><img src="foto1.JPEG" class="img-fluid"></p>
+</div>
+<div class="grid-item1">
+<p><img src="foto2.JPEG" class="img-fluid"></p>
+</div>
+<div class="grid-item1">
+<p><img src="foto3.JPEG" class="img-fluid"></p>
+</div>
+<div class="grid-item1">
+<p><img src="foto4.JPEG" class="img-fluid"></p>
+</div>
+<div class="grid-item1">
+<p><img src="foto5.JPEG" class="img-fluid"></p>
+</div>
+<div class="grid-item1">
+<p><img src="foto6.JPEG" class="img-fluid"></p>
+</div>
+<div class="grid-item1">
+<p><img src="foto7.JPEG" class="img-fluid"></p>
+</div>
+<div class="grid-item1">
+<p><img src="foto8.JPEG" class="img-fluid"></p>
+</div>
+<div class="grid-item1">
+<p><img src="foto9.JPEG" class="img-fluid"></p>
+</div>
+</div>
+
+
+</section>
+<section id="evidencia-de-comunicacion-social-del-estado-oaxaca" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="evidencia-de-comunicacion-social-del-estado-oaxaca"><span class="header-section-number">4.4</span> Evidencia de Comunicacion Social del Estado Oaxaca</h3>
+<p>El curso de identificación de los focos de transmisión fue difundido por el área de comunicación social de los Servicios de Salud de Oaxaca. Según el video, el curso se realizó a través del Departamento de Vectores del estado, en coordinación con el Centro Nacional de Prevención y Control de Enfermedades (CENAPRECE), y capacitó a capturistas, analistas y responsables del Sistema Integral de Monitoreo de Vectores en análisis geoestadístico y visualización de datos con R. Las imágenes muestran a los participantes trabajando en los contenidos del temario: mapas de calor, hotspots hexagonales de Oaxaca de Juárez (2008-2025) y la elaboración del dashboard de focos de transmisión activa. Con estas herramientas, el personal estatal podrá identificar las zonas de riesgo epidemiológico y entomológico, orientar mejor las acciones de prevención, optimizar los recursos y fortalecer la toma de decisiones para reducir los casos de dengue en Oaxaca.</p>
+<p>El video de comunicacion social se encuentra en el siguiente link: https://www.facebook.com/reel/1823079085406079 y puede verse directamente aqui:</p>
+<div style="text-align: center;">
+  <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1823079085406079&amp;show_text=false&amp;width=267" width="267" height="476" style="border: none; overflow: hidden;" scrolling="no" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen="true" data-external="1">
+  </iframe>
+</div>
+</section>
+<section id="constancia-del-curso" class="level3" data-number="4.5">
+<h3 data-number="4.5" class="anchored" data-anchor-id="constancia-del-curso"><span class="header-section-number">4.5</span> Constancia del Curso</h3>
+<p>Los Servicios de Salud de Oaxaca a través del departamento de enseñanza y calidad otorgaron la constancia como ponente del curso: <em>“Actualización del sistema integral de Monitoreo de Vectores (SIMV) para el análisis geoestadístico y visualización de datos en el lengua de programacion R”</em>. El curso cubrió completemente la carta programática proporcionada en la página del curso (https://fdzul.github.io/focos_transmision_dengue_oaxaca_2026/).</p>
+<p><img src="constancia_curso.png" class="img-fluid"></p>
+</section>
+</section>
+<section id="conclusión" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="conclusión"><span class="header-section-number">5</span> Conclusión</h2>
+<p>La página del curso, la evidencia fotográfica presentada, la contancia del curso y el video de comunicación social de los servicios de salud, proporcionan la evidencia para demostrar que la actividad del curso de <strong>Identificación de los Focos de Transmisión del Dengue en R</strong> se realizó del 27 al 30 de octubre de 2026 en Oaxaca de Juárez .</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

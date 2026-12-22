@@ -1,0 +1,171 @@
+---
+title: "Curso para Identificación de los Focos de Transmisión del Dengue en R"
+subtitle: Felipe Antonio Dzul Manzanilla | CVU 6172953
+date: "2026-12-21"
+format: 
+  html:
+      theme: flatly
+      code-fold: true
+      toc: true
+      number-sections: true
+title-block-banner: true
+editor: visual
+execute:
+  freeze: auto
+---
+
+## Introdución
+
+La Dirección Nacional de Prevención y Control de Enfermedades Transmitidas por Vectores (ETVs) e Intoxicación por Veneno de Artrópodos (IVA) del Centro Nacional de Prevención y Control de Enfermedades (CENAPRECE) desde el 2022, posterior a la normalidad por COVID19, inició la impartición de cursos/talleres para realizar el análisis espacial de la transmisión del dengue con el objetivo de desarollar las competencias analíticas del programa de prevención y control del dengue en México en el marco de la Reunion Nacional de Vectores (https://puntomedio.mx/campeche-sede-de-la-reunion-de-lideres-estatales-de-los-programas-de-vectores/).
+
+A partir de ésta fecha, la Reunión Nacional de Vectores organizado por el CENAPRECE, formó el escenario ideal para presentar los avances sobre la investigación sobre la identificación de los Escenarios Operativos o Epidemiológicos en R, y asi mismo, constituyó una plataforma para transferir los conocimientos, avances, tecnologías y algoritmos computacionales relacionados con las ETVs o IVA a través de talleres o cursos. En esta reunión de caracter anual se reunen los líderes nacionales y estatales de los programas de ETVs o IVAs, asi como investigadores nacionales o internacionales expertos en la generación de conocimiento sobre las ETVs o IVAs nacionales.
+
+Los cursos y talleres impartidos en la del 2024 al 2025 fueron presentados en el siguiente en un reporte (https://fastidious-lebkuchen-9cab4c.netlify.app). 
+Los curso antes del 2026 se denominaban identificación de los escenarios epidemiológicos o escenarios operativos de la transmisión del dengue de acuerdo a la nomenclatura de Organizacion Panamericana de la Salud de acuerdo al titulo del **Documento técnico para la implementación de intervenciones basado en escenarios operativos genéricos para el control del Aedes aegypti** (https://www.paho.org/es/documentos/documento-tecnico-para-implementacion-intervenciones-basado-escenarios-operativos).
+
+En México, dividimos estos escenarios en dos grandes grupos, los escenarios basados en la los focos de transmisión persistente y los focos de transmisión activa. La diferencia radica en que en el primero se usa información histórica para identificar los focos de transmisión persistente en tiempo-espacio y el segundo usa como input la información actual del año en curso para identificar los focos de transmisión activa. La salida de ambos analisis espaciales, son usados como insumo para delinear las estretegias de manejo integrado de *aedes* en México.
+
+## Objetivo
+
+Describir el curso de identificación de los focos de transmisión persistente y los focos de transmisión activa.
+
+## Material & Métodos
+
+
+
+## Resultados
+
+### Resumen de lo cursos 2024-2025
+
+
+Entre 2024 y 2025 se impartieron nueve cursos de dengue en R: uno nacional, tres regionales y cinco estatales. En 2024 se realizaron dos cursos estatales, el primero en Tabasco, del 29 de abril al 3 de mayo, y el segundo en Michoacán, más adelante ese mismo año. En 2025, el curso nacional se impartió en Oaxaca durante la Reunión Nacional de Vectores, del 23 de febrero al 1 de marzo. Le siguieron tres cursos estatales: Guanajuato (22 al 24 de abril), Veracruz (19 y 20 de mayo) y Morelos (2 al 4 de junio). Los cursos regionales se realizaron en San Pedro Garza García, Nuevo León, para la región Norte (9 al 13 de junio); en Campeche, para la región Sur-Sureste (21 al 25 de junio); y en Guadalajara, Jalisco, para la región Centro-Occidente (19 al 22 de agosto).
+
+
+![](linea_tiempo_cursos.png)
+
+
+### Resumen del Curso Estatal Oaxaca 2026
+
+El curso estatal Focos de Transmisión del Dengue: Oaxaca se programó del 27 al 30 de octubre de 2026 en Oaxaca de Juárez, en formato presencial y con jornadas de 9:00 a 18:00 h. Su objetivo es que los participantes aprendan a identificar los escenarios operativos o epidemiológicos del riesgo de transmisión del dengue en localidades urbanas endémicas del estado, a partir de datos entomológicos y epidemiológicos, para orientar las acciones de prevención y control. Está dirigido al personal operativo, los mandos medios y los directivos de los programas de arbovirosis de la Secretaría de Salud, así como a la comunidad académica y al público interesado en el tema.
+
+El temario consta de seis módulos: requisitos básicos de R y datos espaciales, focos de transmisión activa, hotspots de transmisión persistente, hotspots de abundancia de huevos de Aedes aegypti, modelo estratégico de focalización y elaboración de un dashboard de transmisión activa. Los análisis se realizan en R con los paquetes del dengueverse y con datos del SINAVE y de ovitrampas, de modo que cada participante obtenga los mapas de su propia localidad.
+
+el link de la página del curso se encuentra disponible en: https://fdzul.github.io/focos_transmision_dengue_oaxaca_2026/
+
+
+### Evidencia fotográfica.
+
+<html>
+
+<head>
+
+```{=html}
+<style>
+.grid-container1 {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  padding: 5px;
+}
+
+.grid-item1 {
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  padding: 5px;
+  font-size: 15px;
+  text-align: center;
+}
+</style>
+```
+
+</head>
+
+<body>
+
+<h4>
+
+</h4>
+
+<p>
+
+</p>
+
+::::::::: grid-container1
+::: grid-item1
+![](foto1.JPEG)
+:::
+
+::: grid-item1
+![](foto2.JPEG)
+:::
+
+::: grid-item1
+![](foto3.JPEG)
+:::
+
+::: grid-item1
+![](foto4.JPEG)
+:::
+
+::: grid-item1
+![](foto5.JPEG)
+:::
+
+::: grid-item1
+![](foto6.JPEG)
+:::
+
+::: grid-item1
+![](foto7.JPEG)
+:::
+
+::: grid-item1
+![](foto8.JPEG)
+:::
+
+::: grid-item1
+![](foto9.JPEG)
+:::
+
+
+:::::::::
+
+</body>
+
+</html>
+
+### Evidencia de Comunicacion Social del Estado Oaxaca
+
+El curso de identificación de los focos de transmisión fue difundido por el
+área de comunicación social de los Servicios de Salud de Oaxaca. Según el video, el curso se realizó a través del Departamento de Vectores del estado, en coordinación con el Centro Nacional de Prevención y Control de Enfermedades (CENAPRECE), y capacitó a capturistas, analistas y responsables del Sistema Integral de Monitoreo de Vectores en análisis geoestadístico y visualización de datos con R. Las imágenes muestran a los participantes trabajando en los contenidos del temario: mapas de calor, hotspots hexagonales de Oaxaca de Juárez (2008-2025) y la elaboración del dashboard de focos de transmisión activa. Con estas herramientas, el personal estatal podrá identificar las zonas de riesgo epidemiológico y entomológico, orientar mejor las acciones de prevención, optimizar los recursos y fortalecer la toma de decisiones para reducir los casos de dengue en Oaxaca.
+
+El video de comunicacion social se encuentra en el siguiente link: https://www.facebook.com/reel/1823079085406079 y puede verse directamente aqui:
+
+
+```{=html}
+<div style="text-align: center;">
+  <iframe
+    src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1823079085406079&show_text=false&width=267"
+    width="267" height="476"
+    style="border: none; overflow: hidden;"
+    scrolling="no" frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+    allowfullscreen="true"
+    data-external="1">
+  </iframe>
+</div>
+```
+
+
+
+### Constancia del Curso
+
+Los Servicios de Salud de Oaxaca a través del departamento de enseñanza y calidad otorgaron la constancia como ponente del curso: *"Actualización del sistema integral de Monitoreo de Vectores (SIMV) para el análisis geoestadístico y visualización de datos en el lengua de programacion R"*. El curso cubrió completemente la carta programática proporcionada en la página del curso (https://fdzul.github.io/focos_transmision_dengue_oaxaca_2026/).
+
+
+![](constancia_curso.png)
+
+## Conclusión 
+
+La página del curso, la evidencia fotográfica presentada, la contancia del curso y el video de comunicación social de los servicios de salud, proporcionan la evidencia para demostrar que la actividad del curso de **Identificación de los Focos de Transmisión del Dengue en R** se realizó del 27 al 30 de octubre de 2026 en Oaxaca de Juárez .
+
+
