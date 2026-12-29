@@ -1,7 +1,15 @@
 ---
 title: "Curso para Identificación de los Focos de Transmisión del Dengue en R"
 subtitle: Felipe Antonio Dzul Manzanilla | CVU 165957
-date: "2026-12-21"
+author:
+  - name: "Felipe Antonio Dzul Manzanilla"
+    orcid: "0000-0002-2085-9141"
+    email: "felipe.dzul.m@gmail.com"
+    affiliations:
+      - name: "Instituto Nacional de Salud Pública, Centro de Investigación en Sistemas de Salud"
+        city: "Cuernavaca, Morelos"
+        country: "México"
+date: today
 format: 
   html:
       theme: flatly
